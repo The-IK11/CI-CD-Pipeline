@@ -8,23 +8,29 @@ on:
       - main
       - master
       - develop
+
 name: "Build & Release"
+
 jobs:
   build:
     name: Build & Release
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-java@v3
+      - uses: actions/checkout@v4  # Upgraded from v3
+
+      - uses: actions/setup-java@v4  # Upgraded from v3
         with:
           distribution: 'zulu'
-          java-version: '12'
+          java-version: '17'  # Changed from 12 to 17 (LTS for Flutter)
+
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           architecture: x64
 
+      - run: flutter pub get  # Added to ensure dependencies fetch properly
       - run: flutter build apk --release --split-per-abi
+
       - run: |
           flutter build ios --no-codesign
           cd build/ios/iphoneos
@@ -33,12 +39,14 @@ jobs:
           ln -s ../Runner.app
           cd ..
           zip -r app.ipa Payload
+
       - name: Push to Releases
         uses: ncipollo/release-action@v1
         with:
           artifacts: "build/app/outputs/apk/release/*,build/ios/iphoneos/app.ipa"
-          tag: v1.0.${{ github.run_number }}
+          tag: "v1.0.${{ github.run_number }}"  # Fixed: wrapped in quotes
           token: ${{ secrets.TOKEN }}
+
 
 
 
