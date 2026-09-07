@@ -1,4 +1,5 @@
 import 'package:ci_cd_pipeline/ci_cd_demo_screen.dart';
+import 'package:ci_cd_pipeline/smart_translation_system/smart_translation_system.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: CiCdDemoScreen(),
+      home: SmartTranslationScreen(),
     );
   }
 }
