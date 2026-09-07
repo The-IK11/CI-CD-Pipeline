@@ -7,7 +7,7 @@ class CiCdDemoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('CI/CD Pipeline Demo'),
+        title: const Text('CI/CD Pipeline Test 2000'),
         backgroundColor: Colors.blueAccent,
         foregroundColor: Colors.white,
         centerTitle: true,
@@ -26,19 +26,13 @@ class CiCdDemoScreen extends StatelessWidget {
               const SizedBox(height: 32),
               const Text(
                 'Welcome to the CI/CD Demo!',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               const Text(
                 'This screen is designed to test continuous integration and continuous deployment pipelines using GitHub Actions.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey,
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.grey),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 48),
